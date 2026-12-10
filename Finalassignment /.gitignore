@@ -1,0 +1,5 @@
+# Assignment source data stays local; do not commit these files.
+data/raw/
+
+# Finder metadata
+.DS_Store

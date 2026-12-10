@@ -21,9 +21,10 @@ For a Queens address and proposed sale date, predict whether its eligible sale p
 
 ## Current status
 
-- Harness: draft complete; the fresh-session walk test passed and its source-link fix is recorded in `A3.md`.
+- Harness: selected, focused skills added under `.agents/skills/`; the fresh-session walk test after those additions passed.
 - A3 Part 2: framing draft added; the sample address is verified in PLUTO 24v2.
 - A3 Parts 1–4: content and decisions approved by the student; no models trained.
-- A3 submission: public course GitHub repository and recording remain to be completed. The current workspace is not yet a Git repository.
+- Recording: made, per the student's update. Check whether it shows the revised harness before submitting it.
+- Public course repository submission: the repository is cloned locally; whether the course submission link has been submitted is not recorded here.
 - A4/A5: not started.
-- Walk test: fresh-session routing check passed on the current draft; rerun if student review changes the entry or stage routes.
+- Walk test: fresh-session routing and skill discovery passed after the skill additions; rerun if the entry file, stage routes, or skill list changes.

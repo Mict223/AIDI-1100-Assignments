@@ -10,7 +10,19 @@ This project is the AIDI 1100 three-part assignment. The student owns the projec
    - Assignment 3 planning/research: `stages/01-a3/README.md`
    - Assignment 4 data pipeline and model experiments: `stages/02-a4/README.md`
    - Assignment 5 prediction-time pipeline and FastAPI service: `stages/03-a5/README.md`
-4. Use `skills/decision-work/SKILL.md` when resolving a project term or recording a consequential choice.
+4. Use the project skills in `.agents/skills/` when their triggers fit the task. The list below shows which one owns each workflow.
+
+## Skills
+
+- `domain-modeling`: resolve Queens-sale terms, edge cases, and glossary changes.
+- `grilling`: interview the student about an unresolved plan or design.
+- `grill-with-docs`: coordinate the separate `grilling` and `domain-modeling` skills when both are needed.
+- `decision-work`: research and record A3/A4/A5 modeling choices with evidence.
+- `human-call`: decide whether to act, investigate, or ask the student.
+- `decision-ladder`: present one consequential open choice in a structured format.
+- `ketchup`: give a read-only catch-up after a pause.
+- `handoff`: update the project handoff pointers for a fresh session.
+- `bro`: restate the last answer in the project's plain-language voice.
 
 ## Working style
 
