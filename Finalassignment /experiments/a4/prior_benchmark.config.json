@@ -1,0 +1,9 @@
+{
+  "run_id": "prior_benchmark",
+  "model": "DummyClassifier(strategy='prior')",
+  "features": [],
+  "cv": "A3 expanding monthly H1 folds",
+  "random_seed": 42,
+  "primary_metric": "Brier score",
+  "expectation": "Logistic Regression may improve on this training-period-prior baseline."
+}

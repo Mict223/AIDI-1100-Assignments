@@ -1,0 +1,473 @@
+{
+  "approved_expectations": [
+    "Logistic Regression should beat the prior-only benchmark on Brier if approved features contain signal.",
+    "Random Forest may beat Logistic Regression if nonlinear effects/interactions matter; Logistic Regression may calibrate better.",
+    "Log1p area should lower Logistic Regression Brier versus raw area because areas are skewed.",
+    "A stable selected subset should preserve or improve Brier if weak features add noise."
+  ],
+  "seed": 42,
+  "primary_metric": "Brier score (lower is better)",
+  "secondary_metric": "ROC AUC",
+  "threshold": 0.5,
+  "h1_rows": 3750,
+  "h2_rows": 4144,
+  "folds": [
+    {
+      "train_through": "March",
+      "validate": "April"
+    },
+    {
+      "train_through": "April",
+      "validate": "May"
+    },
+    {
+      "train_through": "May",
+      "validate": "June"
+    }
+  ],
+  "runs": {
+    "lr_log_all": {
+      "run_id": "lr_log_all",
+      "description": "Logistic Regression; approved six features; log1p area fields",
+      "model": "logistic",
+      "features": [
+        "zipcode",
+        "bldgclass",
+        "lotarea",
+        "bldgarea",
+        "numfloors",
+        "age",
+        "yearbuilt_unknown",
+        "numfloors_missing"
+      ],
+      "area_transform": "log1p",
+      "cv": "A3 expanding monthly H1 folds",
+      "n_iter": 12,
+      "random_seed": 42,
+      "scoring": "neg_brier_score",
+      "planned_hypothesis": "Logistic Regression should beat the prior-only benchmark on Brier if approved features contain signal.",
+      "best_params": {
+        "model__C": 75.7947995334801
+      },
+      "mean_cv_brier_from_search": 0.1966993438747895,
+      "fold_scores": [
+        {
+          "fold": 1,
+          "brier": 0.19766896912167917,
+          "roc_auc": 0.7603112800703088,
+          "accuracy_at_0_5": 0.6804451510333863,
+          "mean_predicted_probability": 0.5524259358964886,
+          "observed_positive_share": 0.5516693163751988,
+          "train_rows": 1820,
+          "validation_rows": 629
+        },
+        {
+          "fold": 2,
+          "brier": 0.19358285413992382,
+          "roc_auc": 0.7708302603436832,
+          "accuracy_at_0_5": 0.7114803625377644,
+          "mean_predicted_probability": 0.541679539942015,
+          "observed_positive_share": 0.5498489425981873,
+          "train_rows": 2449,
+          "validation_rows": 662
+        },
+        {
+          "fold": 3,
+          "brier": 0.19884620836276548,
+          "roc_auc": 0.7626226654004431,
+          "accuracy_at_0_5": 0.7073552425665102,
+          "mean_predicted_probability": 0.5206530529153957,
+          "observed_positive_share": 0.5492957746478874,
+          "train_rows": 3111,
+          "validation_rows": 639
+        }
+      ],
+      "mean_fold_brier": 0.1966993438747895,
+      "mean_fold_roc_auc": 0.7645880686048118
+    },
+    "rf_all": {
+      "run_id": "rf_all",
+      "description": "Random Forest; same approved features; raw areas and no scaling",
+      "model": "random_forest",
+      "features": [
+        "zipcode",
+        "bldgclass",
+        "lotarea",
+        "bldgarea",
+        "numfloors",
+        "age",
+        "yearbuilt_unknown",
+        "numfloors_missing"
+      ],
+      "area_transform": "raw",
+      "cv": "A3 expanding monthly H1 folds",
+      "n_iter": 12,
+      "random_seed": 42,
+      "scoring": "neg_brier_score",
+      "planned_hypothesis": "Random Forest may beat Logistic Regression if nonlinear effects/interactions matter; Logistic Regression may calibrate better.",
+      "best_params": {
+        "model__n_estimators": 200,
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": 12
+      },
+      "mean_cv_brier_from_search": 0.1949836992751971,
+      "fold_scores": [
+        {
+          "fold": 1,
+          "brier": 0.19453362034650723,
+          "roc_auc": 0.7696823839597767,
+          "accuracy_at_0_5": 0.6979332273449921,
+          "mean_predicted_probability": 0.5419190931525205,
+          "observed_positive_share": 0.5516693163751988,
+          "train_rows": 1820,
+          "validation_rows": 629
+        },
+        {
+          "fold": 2,
+          "brier": 0.1895624121870834,
+          "roc_auc": 0.7877562873368242,
+          "accuracy_at_0_5": 0.7054380664652568,
+          "mean_predicted_probability": 0.5394268319444964,
+          "observed_positive_share": 0.5498489425981873,
+          "train_rows": 2449,
+          "validation_rows": 662
+        },
+        {
+          "fold": 3,
+          "brier": 0.20085506529200073,
+          "roc_auc": 0.7555644586894587,
+          "accuracy_at_0_5": 0.7057902973395931,
+          "mean_predicted_probability": 0.5233325161196983,
+          "observed_positive_share": 0.5492957746478874,
+          "train_rows": 3111,
+          "validation_rows": 639
+        }
+      ],
+      "mean_fold_brier": 0.1949836992751971,
+      "mean_fold_roc_auc": 0.7710010433286865
+    },
+    "lr_raw_all": {
+      "run_id": "lr_raw_all",
+      "description": "Logistic Regression; same six features; raw area fields",
+      "model": "logistic",
+      "features": [
+        "zipcode",
+        "bldgclass",
+        "lotarea",
+        "bldgarea",
+        "numfloors",
+        "age",
+        "yearbuilt_unknown",
+        "numfloors_missing"
+      ],
+      "area_transform": "raw",
+      "cv": "A3 expanding monthly H1 folds",
+      "n_iter": 12,
+      "random_seed": 42,
+      "scoring": "neg_brier_score",
+      "planned_hypothesis": "Log1p area should lower Logistic Regression Brier versus raw area because areas are skewed.",
+      "best_params": {
+        "model__C": 0.31489116479568624
+      },
+      "mean_cv_brier_from_search": 0.21820857041858654,
+      "fold_scores": [
+        {
+          "fold": 1,
+          "brier": 0.21395995079756505,
+          "roc_auc": 0.7078044842316104,
+          "accuracy_at_0_5": 0.6502384737678856,
+          "mean_predicted_probability": 0.5338227608689823,
+          "observed_positive_share": 0.5516693163751988,
+          "train_rows": 1820,
+          "validation_rows": 629
+        },
+        {
+          "fold": 2,
+          "brier": 0.21889723138036388,
+          "roc_auc": 0.6877212552548123,
+          "accuracy_at_0_5": 0.6253776435045317,
+          "mean_predicted_probability": 0.5380552955770412,
+          "observed_positive_share": 0.5498489425981873,
+          "train_rows": 2449,
+          "validation_rows": 662
+        },
+        {
+          "fold": 3,
+          "brier": 0.22176852907783073,
+          "roc_auc": 0.6871636593858815,
+          "accuracy_at_0_5": 0.6291079812206573,
+          "mean_predicted_probability": 0.5310513719259257,
+          "observed_positive_share": 0.5492957746478874,
+          "train_rows": 3111,
+          "validation_rows": 639
+        }
+      ],
+      "mean_fold_brier": 0.21820857041858654,
+      "mean_fold_roc_auc": 0.6942297996241015
+    },
+    "lr_stable_subset": {
+      "run_id": "lr_stable_subset",
+      "description": "Logistic Regression; features with positive permutation importance in at least two of three H1 validation folds; area log1p",
+      "model": "logistic",
+      "features": [
+        "zipcode",
+        "bldgclass",
+        "lotarea",
+        "bldgarea",
+        "numfloors",
+        "age",
+        "yearbuilt_unknown",
+        "numfloors_missing"
+      ],
+      "area_transform": "log1p",
+      "cv": "A3 expanding monthly H1 folds",
+      "n_iter": 12,
+      "random_seed": 42,
+      "scoring": "neg_brier_score",
+      "permutation_importance_by_fold": [
+        {
+          "zipcode": 0.00607853855044419,
+          "bldgclass": 0.01935723500791068,
+          "lotarea": 0.03886840719181324,
+          "bldgarea": 0.04951041987116626,
+          "numfloors": 0.003126448618434302,
+          "age": 0.0005243667406237218,
+          "yearbuilt_unknown": 0.0022796056859079204,
+          "numfloors_missing": 0.003010997825148931
+        },
+        {
+          "zipcode": 0.013327796318056456,
+          "bldgclass": 0.020998672196877278,
+          "lotarea": 0.03479213031970083,
+          "bldgarea": 0.047951428788838485,
+          "numfloors": 0.0009616378307481354,
+          "age": 0.002167356964226319,
+          "yearbuilt_unknown": 0.0022645735576000857,
+          "numfloors_missing": 0.001428636793542648
+        },
+        {
+          "zipcode": 0.018472904754362203,
+          "bldgclass": 0.020053793410535214,
+          "lotarea": 0.030371114543202505,
+          "bldgarea": 0.05284709237287677,
+          "numfloors": 0.000802505065837622,
+          "age": 0.0016689708388718972,
+          "yearbuilt_unknown": 0.0016689264892980837,
+          "numfloors_missing": 0.0009301024517611278
+        }
+      ],
+      "positive_folds_by_feature": {
+        "zipcode": 3,
+        "bldgclass": 3,
+        "lotarea": 3,
+        "bldgarea": 3,
+        "numfloors": 3,
+        "age": 3,
+        "yearbuilt_unknown": 3,
+        "numfloors_missing": 3
+      },
+      "selection_rule": "retain feature if positive in at least 2 of 3 folds",
+      "planned_hypothesis": "A stable selected subset should preserve or improve Brier if weak features add noise.",
+      "best_params": {
+        "model__C": 75.7947995334801
+      },
+      "mean_cv_brier_from_search": 0.1966993438747895,
+      "fold_scores": [
+        {
+          "fold": 1,
+          "brier": 0.19766896912167917,
+          "roc_auc": 0.7603112800703088,
+          "accuracy_at_0_5": 0.6804451510333863,
+          "mean_predicted_probability": 0.5524259358964886,
+          "observed_positive_share": 0.5516693163751988,
+          "train_rows": 1820,
+          "validation_rows": 629
+        },
+        {
+          "fold": 2,
+          "brier": 0.19358285413992382,
+          "roc_auc": 0.7708302603436832,
+          "accuracy_at_0_5": 0.7114803625377644,
+          "mean_predicted_probability": 0.541679539942015,
+          "observed_positive_share": 0.5498489425981873,
+          "train_rows": 2449,
+          "validation_rows": 662
+        },
+        {
+          "fold": 3,
+          "brier": 0.19884620836276548,
+          "roc_auc": 0.7626226654004431,
+          "accuracy_at_0_5": 0.7073552425665102,
+          "mean_predicted_probability": 0.5206530529153957,
+          "observed_positive_share": 0.5492957746478874,
+          "train_rows": 3111,
+          "validation_rows": 639
+        }
+      ],
+      "mean_fold_brier": 0.1966993438747895,
+      "mean_fold_roc_auc": 0.7645880686048118
+    },
+    "prior_benchmark": {
+      "description": "DummyClassifier(strategy='prior')",
+      "fold_scores": [
+        {
+          "fold": 1,
+          "brier": 0.24772236865320255,
+          "roc_auc": 0.5,
+          "accuracy_at_0_5": 0.5516693163751988,
+          "mean_predicted_probability": 0.5318681318681319,
+          "observed_positive_share": 0.5516693163751988,
+          "train_rows": 1820,
+          "validation_rows": 629
+        },
+        {
+          "fold": 2,
+          "brier": 0.24768136611012367,
+          "roc_auc": 0.5,
+          "accuracy_at_0_5": 0.5498489425981873,
+          "mean_predicted_probability": 0.5369538587178441,
+          "observed_positive_share": 0.5498489425981873,
+          "train_rows": 2449,
+          "validation_rows": 662
+        },
+        {
+          "fold": 3,
+          "brier": 0.24766204682944432,
+          "roc_auc": 0.5,
+          "accuracy_at_0_5": 0.5492957746478874,
+          "mean_predicted_probability": 0.5396978463516555,
+          "observed_positive_share": 0.5492957746478874,
+          "train_rows": 3111,
+          "validation_rows": 639
+        }
+      ],
+      "mean_fold_brier": 0.24768859386425687,
+      "mean_fold_roc_auc": 0.5
+    }
+  },
+  "permutation_importance": {
+    "by_fold": [
+      {
+        "zipcode": 0.00607853855044419,
+        "bldgclass": 0.01935723500791068,
+        "lotarea": 0.03886840719181324,
+        "bldgarea": 0.04951041987116626,
+        "numfloors": 0.003126448618434302,
+        "age": 0.0005243667406237218,
+        "yearbuilt_unknown": 0.0022796056859079204,
+        "numfloors_missing": 0.003010997825148931
+      },
+      {
+        "zipcode": 0.013327796318056456,
+        "bldgclass": 0.020998672196877278,
+        "lotarea": 0.03479213031970083,
+        "bldgarea": 0.047951428788838485,
+        "numfloors": 0.0009616378307481354,
+        "age": 0.002167356964226319,
+        "yearbuilt_unknown": 0.0022645735576000857,
+        "numfloors_missing": 0.001428636793542648
+      },
+      {
+        "zipcode": 0.018472904754362203,
+        "bldgclass": 0.020053793410535214,
+        "lotarea": 0.030371114543202505,
+        "bldgarea": 0.05284709237287677,
+        "numfloors": 0.000802505065837622,
+        "age": 0.0016689708388718972,
+        "yearbuilt_unknown": 0.0016689264892980837,
+        "numfloors_missing": 0.0009301024517611278
+      }
+    ],
+    "positive_folds_by_feature": {
+      "zipcode": 3,
+      "bldgclass": 3,
+      "lotarea": 3,
+      "bldgarea": 3,
+      "numfloors": 3,
+      "age": 3,
+      "yearbuilt_unknown": 3,
+      "numfloors_missing": 3
+    },
+    "selected_features": [
+      "zipcode",
+      "bldgclass",
+      "lotarea",
+      "bldgarea",
+      "numfloors",
+      "age",
+      "yearbuilt_unknown",
+      "numfloors_missing"
+    ],
+    "method": "validation-fold permutation importance, score increase in negative Brier when shuffled"
+  },
+  "selected_run": "rf_all",
+  "final_h2_evaluation": {
+    "brier": 0.19176823599367715,
+    "roc_auc": 0.782209712869435,
+    "accuracy_at_0_5": 0.7075289575289575,
+    "mean_predicted_probability": 0.5402824129881338,
+    "observed_positive_share": 0.5308880308880309,
+    "rows": 4144,
+    "period": "July-December 2025",
+    "threshold": 0.5,
+    "calibration_bins": [
+      {
+        "bin": "0.0-0.2",
+        "rows": 200,
+        "mean_probability": 0.16515247403056152,
+        "observed_share": 0.06
+      },
+      {
+        "bin": "0.2-0.4",
+        "rows": 852,
+        "mean_probability": 0.3096614389118367,
+        "observed_share": 0.24295774647887325
+      },
+      {
+        "bin": "0.4-0.6",
+        "rows": 1417,
+        "mean_probability": 0.498330872154816,
+        "observed_share": 0.47141848976711365
+      },
+      {
+        "bin": "0.6-0.8",
+        "rows": 1277,
+        "mean_probability": 0.7045547326169488,
+        "observed_share": 0.7525450274079875
+      },
+      {
+        "bin": "0.8-1.0",
+        "rows": 398,
+        "mean_probability": 0.8447664303231462,
+        "observed_share": 0.8844221105527639
+      }
+    ]
+  },
+  "split_comparison_and_psi": {
+    "H1_positive_share": 0.5413333333333333,
+    "H2_positive_share": 0.5308880308880309,
+    "features": {
+      "zipcode": 0.027931563528863616,
+      "bldgclass": 0.014352949137022574,
+      "lotarea": 0.004196689462777747,
+      "bldgarea": 0.0064769991918248344,
+      "numfloors": 0.0007196577461750645,
+      "age": 0.005771744315698266
+    }
+  },
+  "selected_model_explainability": {
+    "method": "permutation importance on H1 after fitting final selected model on all H1",
+    "feature_mean_importance": {
+      "zipcode": 0.028090854420673356,
+      "bldgclass": 0.03655082070612193,
+      "lotarea": 0.031825678323369036,
+      "bldgarea": 0.047522369625513525,
+      "numfloors": 0.010697522027186148,
+      "age": 0.012487852513281852,
+      "yearbuilt_unknown": 0.00020784485248011574,
+      "numfloors_missing": 0.0003739021871060344
+    },
+    "caution": "descriptive model reliance, not causal effects"
+  }
+}

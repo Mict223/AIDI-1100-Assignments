@@ -1,0 +1,93 @@
+{
+  "assignment": "A4",
+  "model_run": "rf_all",
+  "estimator_type": "random_forest",
+  "trained_through": "2025-06-30",
+  "data_period": "2025-01-01 through 2025-06-30",
+  "pluto_version": "24v2",
+  "feature_order": [
+    "zipcode",
+    "bldgclass",
+    "lotarea",
+    "bldgarea",
+    "numfloors",
+    "age",
+    "yearbuilt_unknown",
+    "numfloors_missing"
+  ],
+  "all_a3_feature_order": [
+    "zipcode",
+    "bldgclass",
+    "lotarea",
+    "bldgarea",
+    "numfloors",
+    "age",
+    "yearbuilt_unknown",
+    "numfloors_missing"
+  ],
+  "preprocessing": {
+    "categorical": "most-frequent imputation, one-hot with unknown categories ignored",
+    "numeric": "median imputation; scale Logistic Regression only",
+    "area_transform": "raw",
+    "yearbuilt_zero": "missing age plus yearbuilt_unknown flag",
+    "missing_floors": "training-median imputation plus numfloors_missing flag"
+  },
+  "decision_threshold": 0.5,
+  "selected_parameters": {
+    "model__n_estimators": 200,
+    "model__min_samples_leaf": 1,
+    "model__max_features": "sqrt",
+    "model__max_depth": 12
+  },
+  "final_h2_metrics": {
+    "brier": 0.19176823599367715,
+    "roc_auc": 0.782209712869435,
+    "accuracy_at_0_5": 0.7075289575289575,
+    "mean_predicted_probability": 0.5402824129881338,
+    "observed_positive_share": 0.5308880308880309,
+    "rows": 4144,
+    "period": "July-December 2025",
+    "threshold": 0.5,
+    "calibration_bins": [
+      {
+        "bin": "0.0-0.2",
+        "rows": 200,
+        "mean_probability": 0.16515247403056152,
+        "observed_share": 0.06
+      },
+      {
+        "bin": "0.2-0.4",
+        "rows": 852,
+        "mean_probability": 0.3096614389118367,
+        "observed_share": 0.24295774647887325
+      },
+      {
+        "bin": "0.4-0.6",
+        "rows": 1417,
+        "mean_probability": 0.498330872154816,
+        "observed_share": 0.47141848976711365
+      },
+      {
+        "bin": "0.6-0.8",
+        "rows": 1277,
+        "mean_probability": 0.7045547326169488,
+        "observed_share": 0.7525450274079875
+      },
+      {
+        "bin": "0.8-1.0",
+        "rows": 398,
+        "mean_probability": 0.8447664303231462,
+        "observed_share": 0.8844221105527639
+      }
+    ]
+  },
+  "model_file": "artifacts/a4/selected_model.joblib",
+  "feature_module": "src/a4/features.py",
+  "runtime": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "joblib": "1.5.3"
+  }
+}

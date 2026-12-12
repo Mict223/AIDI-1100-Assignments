@@ -1,0 +1,21 @@
+{
+  "run_id": "rf_all",
+  "description": "Random Forest; same approved features; raw areas and no scaling",
+  "model": "random_forest",
+  "features": [
+    "zipcode",
+    "bldgclass",
+    "lotarea",
+    "bldgarea",
+    "numfloors",
+    "age",
+    "yearbuilt_unknown",
+    "numfloors_missing"
+  ],
+  "area_transform": "raw",
+  "cv": "A3 expanding monthly H1 folds",
+  "n_iter": 12,
+  "random_seed": 42,
+  "scoring": "neg_brier_score",
+  "planned_hypothesis": "Random Forest may beat Logistic Regression if nonlinear effects/interactions matter; Logistic Regression may calibrate better."
+}

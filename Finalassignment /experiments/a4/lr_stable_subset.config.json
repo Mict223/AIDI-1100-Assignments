@@ -1,0 +1,64 @@
+{
+  "run_id": "lr_stable_subset",
+  "description": "Logistic Regression; features with positive permutation importance in at least two of three H1 validation folds; area log1p",
+  "model": "logistic",
+  "features": [
+    "zipcode",
+    "bldgclass",
+    "lotarea",
+    "bldgarea",
+    "numfloors",
+    "age",
+    "yearbuilt_unknown",
+    "numfloors_missing"
+  ],
+  "area_transform": "log1p",
+  "cv": "A3 expanding monthly H1 folds",
+  "n_iter": 12,
+  "random_seed": 42,
+  "scoring": "neg_brier_score",
+  "permutation_importance_by_fold": [
+    {
+      "zipcode": 0.00607853855044419,
+      "bldgclass": 0.01935723500791068,
+      "lotarea": 0.03886840719181324,
+      "bldgarea": 0.04951041987116626,
+      "numfloors": 0.003126448618434302,
+      "age": 0.0005243667406237218,
+      "yearbuilt_unknown": 0.0022796056859079204,
+      "numfloors_missing": 0.003010997825148931
+    },
+    {
+      "zipcode": 0.013327796318056456,
+      "bldgclass": 0.020998672196877278,
+      "lotarea": 0.03479213031970083,
+      "bldgarea": 0.047951428788838485,
+      "numfloors": 0.0009616378307481354,
+      "age": 0.002167356964226319,
+      "yearbuilt_unknown": 0.0022645735576000857,
+      "numfloors_missing": 0.001428636793542648
+    },
+    {
+      "zipcode": 0.018472904754362203,
+      "bldgclass": 0.020053793410535214,
+      "lotarea": 0.030371114543202505,
+      "bldgarea": 0.05284709237287677,
+      "numfloors": 0.000802505065837622,
+      "age": 0.0016689708388718972,
+      "yearbuilt_unknown": 0.0016689264892980837,
+      "numfloors_missing": 0.0009301024517611278
+    }
+  ],
+  "positive_folds_by_feature": {
+    "zipcode": 3,
+    "bldgclass": 3,
+    "lotarea": 3,
+    "bldgarea": 3,
+    "numfloors": 3,
+    "age": 3,
+    "yearbuilt_unknown": 3,
+    "numfloors_missing": 3
+  },
+  "selection_rule": "retain feature if positive in at least 2 of 3 folds",
+  "planned_hypothesis": "A stable selected subset should preserve or improve Brier if weak features add noise."
+}

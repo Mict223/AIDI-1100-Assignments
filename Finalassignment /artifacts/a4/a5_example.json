@@ -1,0 +1,48 @@
+{
+  "input": {
+    "address": "83-28 268 Street, Queens, NY 11004",
+    "proposed_sale_date": "2025-10-15"
+  },
+  "raw_pluto_lot": {
+    "borough": "QN",
+    "borocode": "4",
+    "block": "8779",
+    "lot": "57",
+    "bbl": "4087790057.00000000",
+    "address": "83-28 268 STREET",
+    "zipcode": "11004",
+    "bldgclass": "A1",
+    "lotarea": "4000",
+    "bldgarea": "1836",
+    "numfloors": "2.0000000",
+    "yearbuilt": "1950"
+  },
+  "built_features": {
+    "zipcode": "11004",
+    "bldgclass": "A1",
+    "lotarea": 4000.0,
+    "bldgarea": 1836.0,
+    "numfloors": 2.0,
+    "age": 75.0,
+    "yearbuilt_unknown": 0,
+    "numfloors_missing": 0
+  },
+  "model_features_in_order": [
+    "zipcode",
+    "bldgclass",
+    "lotarea",
+    "bldgarea",
+    "numfloors",
+    "age",
+    "yearbuilt_unknown",
+    "numfloors_missing"
+  ],
+  "prediction": {
+    "class": "above_median",
+    "probability_above_median": 0.6872563562052588,
+    "threshold": 0.5,
+    "comparison_zip": "11004",
+    "comparison_window": "2024-10-15 through 2025-10-14"
+  },
+  "note": "Example inference only; not an observed sale result or holdout metric."
+}

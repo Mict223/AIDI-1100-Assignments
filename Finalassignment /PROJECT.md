@@ -26,5 +26,6 @@ For a Queens address and proposed sale date, predict whether its eligible sale p
 - A3 Parts 1–4: content and decisions approved by the student; no models trained.
 - Recording: made, per the student's update. Check whether it shows the revised harness before submitting it.
 - Public course repository submission: the repository is cloned locally; whether the course submission link has been submitted is not recorded here.
-- A4/A5: not started.
+- A4: pipeline and approved H1 experiments run; reference counts matched. Random Forest is the current H1-selected candidate, with one H2 evaluation recorded. Candidate awaits student review before it is carried into A5. The A4 recording remains to be made.
+- A5: not started; use the reviewed A4 model, metadata, and `src/a4/features.py` as the handoff.
 - Walk test: fresh-session routing and skill discovery passed after the skill additions; rerun if the entry file, stage routes, or skill list changes.

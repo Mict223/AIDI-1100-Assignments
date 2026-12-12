@@ -1,0 +1,21 @@
+{
+  "run_id": "lr_raw_all",
+  "description": "Logistic Regression; same six features; raw area fields",
+  "model": "logistic",
+  "features": [
+    "zipcode",
+    "bldgclass",
+    "lotarea",
+    "bldgarea",
+    "numfloors",
+    "age",
+    "yearbuilt_unknown",
+    "numfloors_missing"
+  ],
+  "area_transform": "raw",
+  "cv": "A3 expanding monthly H1 folds",
+  "n_iter": 12,
+  "random_seed": 42,
+  "scoring": "neg_brier_score",
+  "planned_hypothesis": "Log1p area should lower Logistic Regression Brier versus raw area because areas are skewed."
+}

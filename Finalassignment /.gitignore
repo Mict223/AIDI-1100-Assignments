@@ -1,5 +1,9 @@
 # Assignment source data stays local; do not commit these files.
 data/raw/
+.venv/
+data/processed/
+__pycache__/
+*.py[cod]
 
 # Finder metadata
 .DS_Store
